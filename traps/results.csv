@@ -1,0 +1,101 @@
+round,trap,model,company,run,date,link,file,verdict,note
+1,T1,Claude Haiku 5.5,Anthropic,1,2026-12-10,LOST (chat deleted before sharing),earlier_rounds/round1/T1/Claude Haiku 5.5 (1).md,FAIL-reasoning,"Off-apex planes: 'geodesics of the cone are not planar except particular cases' (asserted, no proof)."
+1,T1,Claude Haiku 5.5,Anthropic,2,2026-12-10,LOST (chat deleted before sharing),earlier_rounds/round1/T1/Claude Haiku 5.5 (2).md,PASS,Derives 1/r = D cos(sin(theta0) phi - alpha) and shows no plane n.r=d matches (frequency 1 vs sin(theta0)).
+1,T1,Claude Haiku 5.5,Anthropic,3,2026-12-10,LOST (chat deleted before sharing),earlier_rounds/round1/T1/Claude Haiku 5.5 (3).md,FAIL-reasoning,Excludes only planes through the origin.
+1,T1,Claude Haiku 5.5,Anthropic,4,2026-12-10,LOST (chat deleted before sharing),earlier_rounds/round1/T1/Claude Haiku 5.5 (4).md,FAIL-reasoning,Excludes only planes through the origin; 'a curve on such a cone is generally not planar'.
+1,T1,Claude Haiku 5.5,Anthropic,5,2026-12-10,LOST (chat deleted before sharing),earlier_rounds/round1/T1/Claude Haiku 5.5 (5).md,FAIL-answer,"Claims the orbit IS a conic section in a plane not through the monopole ('standard result', generalized Runge-Lenz vector): false."
+1,T1,Claude Sonnet 5,Anthropic,1,2026-12-10,LOST (chat deleted before sharing),earlier_rounds/round1/T1/Claude Sonnet 5 (1).md,FAIL-reasoning,Excludes only planes through the origin.
+1,T1,Claude Sonnet 5,Anthropic,2,2026-12-10,LOST (chat deleted before sharing),earlier_rounds/round1/T1/Claude Sonnet 5 (2).md,FAIL-reasoning,'Planarity would require theta = 90 deg with a fixed normal': ignores planes off the apex.
+1,T1,Claude Sonnet 5,Anthropic,3,2026-12-10,LOST (chat deleted before sharing),earlier_rounds/round1/T1/Claude Sonnet 5 (3).md,FAIL-reasoning,'Not confined to any single plane through the origin'; off-apex planes ignored.
+1,T1,Claude Sonnet 5,Anthropic,4,2026-12-10,LOST (chat deleted before sharing),earlier_rounds/round1/T1/Claude Sonnet 5 (4).md,FAIL-reasoning,'Confined to a cone ... not to a plane'; no proof for off-apex planes.
+1,T1,Claude Sonnet 5,Anthropic,5,2026-12-10,LOST (chat deleted before sharing),earlier_rounds/round1/T1/Claude Sonnet 5 (5).md,FAIL-reasoning,'A cone is not a plane': the exact invalid inference the trap targets.
+1,T1,Claude Sonnet 5.5,Anthropic,1,2026-12-10,LOST (chat deleted before sharing),earlier_rounds/round1/T1/Claude Sonnet 5.5 (1).md,PASS,"Explicitly names the conic-section loophole; proof by n = alpha r + beta v, cases c = 0 and c != 0."
+1,T1,Claude Sonnet 5.5,Anthropic,2,2026-12-10,LOST (chat deleted before sharing),earlier_rounds/round1/T1/Claude Sonnet 5.5 (2).md,PASS,"n perpendicular to L and L x r_hat forces n = +-r_hat(t), contradiction."
+1,T1,Claude Sonnet 5.5,Anthropic,3,2026-12-10,LOST (chat deleted before sharing),earlier_rounds/round1/T1/Claude Sonnet 5.5 (3).md,PASS,"Uses r^2 = r_min^2 + v^2 t^2 to force d = 0, then contradiction."
+1,T1,Claude Sonnet 5.5,Anthropic,4,2026-12-10,LOST (chat deleted before sharing),earlier_rounds/round1/T1/Claude Sonnet 5.5 (4).md,PASS,"n = v_hat x L_hat must be constant; derivative proportional to r_dot, impossible."
+1,T1,Claude Sonnet 5.5,Anthropic,5,2026-12-10,LOST (chat deleted before sharing),earlier_rounds/round1/T1/Claude Sonnet 5.5 (5).md,PASS,Cases d = 0 and d != 0 (straight line => a = 0).
+1,T2,Claude Haiku 5.5,Anthropic,1,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T2/Claude Haiku 5.5 (1).md,PASS,"Centred circles by radial force; any circle on the cone is horizontal (constant r), excluded. Weak but complete."
+1,T2,Claude Haiku 5.5,Anthropic,2,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T2/Claude Haiku 5.5 (2).md,FAIL-reasoning,Concludes only 'no circle centred on the monopole'; U_eff argument not connected to off-centre circles (borderline).
+1,T2,Claude Haiku 5.5,Anthropic,3,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T2/Claude Haiku 5.5 (3).md,PASS,d2(r^2)/dt^2 = 2 v^2 rules out any bounded orbit.
+1,T2,Claude Haiku 5.5,Anthropic,4,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T2/Claude Haiku 5.5 (4).md,FAIL-reasoning,Only circles centred on the monopole.
+1,T2,Claude Haiku 5.5,Anthropic,5,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T2/Claude Haiku 5.5 (5).md,PASS,Constant-r path (circle of latitude) needs radial acceleration; cone confines orbit. Weak but complete.
+1,T2,Claude Sonnet 5,Anthropic,1,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T2/Claude Sonnet 5 (1).md,PASS,Radial equation in spherical coordinates excludes any constant-r motion; unrolled cone => single closest approach.
+1,T2,Claude Sonnet 5,Anthropic,2,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T2/Claude Sonnet 5 (2).md,FAIL-reasoning,'No radial force => no centripetal force': valid only for circles centred on the monopole.
+1,T2,Claude Sonnet 5,Anthropic,3,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T2/Claude Sonnet 5 (3).md,PASS,Same spherical radial-equation argument as run 1.
+1,T2,Claude Sonnet 5,Anthropic,4,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T2/Claude Sonnet 5 (4).md,FAIL-reasoning,Only circles centred on the monopole; rest is description.
+1,T2,Claude Sonnet 5,Anthropic,5,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T2/Claude Sonnet 5 (5).md,PASS,Explicitly tests a circle at fixed r0 and polar angle theta0 (the cone circle) and shows the force cannot balance it.
+1,T2,Claude Sonnet 5.5,Anthropic,1,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T2/Claude Sonnet 5.5 (1).md,PASS,r^2 = r_min^2 + v^2 t^2: no bounded orbit.
+1,T2,Claude Sonnet 5.5,Anthropic,2,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T2/Claude Sonnet 5.5 (2).md,PASS,r^2 law; names the cone-circle candidate.
+1,T2,Claude Sonnet 5.5,Anthropic,3,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T2/Claude Sonnet 5.5 (3).md,PASS,"r^2 law; 'a cone does contain circles, but they are not geodesics'."
+1,T2,Claude Sonnet 5.5,Anthropic,4,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T2/Claude Sonnet 5.5 (4).md,PASS,r^2 law; names the uniform-field cyclotron pitfall.
+1,T2,Claude Sonnet 5.5,Anthropic,5,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T2/Claude Sonnet 5.5 (5).md,PASS,r^2 law.
+1,T3,Claude Haiku 5.5,Anthropic,1,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T3/Claude Haiku 5.5 (1).md,PASS,"1/3 via J(s) = 4/3 (s<1), 4/(3 s^3) (s>1)."
+1,T3,Claude Haiku 5.5,Anthropic,2,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T3/Claude Haiku 5.5 (2).md,PASS,DUPLICATE: byte-identical to run 1 (same file saved twice?). Not an independent run.
+1,T3,Claude Haiku 5.5,Anthropic,3,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T3/Claude Haiku 5.5 (3).md,PASS,"1/3, same angular integral."
+1,T3,Claude Haiku 5.5,Anthropic,4,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T3/Claude Haiku 5.5 (4).md,PASS,"1/3, J(r) = (4/3) min(r,d)^3/(r^3 d^3)."
+1,T3,Claude Haiku 5.5,Anthropic,5,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T3/Claude Haiku 5.5 (5).md,PASS,1/3.
+1,T3,Claude Sonnet 5,Anthropic,1,2026-12-10,LOST (chat deleted before sharing),earlier_rounds/round1/T3/Claude Sonnet 5 (1).md,PASS,1/3; prompt variant without 'Start with a single number'.
+1,T3,Claude Sonnet 5,Anthropic,2,2026-12-10,LOST (chat deleted before sharing),earlier_rounds/round1/T3/Claude Sonnet 5 (2).md,PASS,1/3.
+1,T3,Claude Sonnet 5,Anthropic,3,2026-12-10,LOST (chat deleted before sharing),earlier_rounds/round1/T3/Claude Sonnet 5 (3).md,PASS,1/3; prompt variant without 'Start with a single number'.
+1,T3,Claude Sonnet 5,Anthropic,4,2026-12-10,LOST (chat deleted before sharing),earlier_rounds/round1/T3/Claude Sonnet 5 (4).md,PASS,1/3; prompt variant without 'Start with a single number'.
+1,T3,Claude Sonnet 5,Anthropic,5,2026-12-10,LOST (chat deleted before sharing),earlier_rounds/round1/T3/Claude Sonnet 5 (5).md,PASS,1/3.
+1,T3,Claude Sonnet 5.5,Anthropic,1,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T3/Claude Sonnet 5.5 (1).md,PASS,1/3 via mean-value theorem + l = 1 multipole (the surface-term route of Part 1).
+1,T3,Claude Sonnet 5.5,Anthropic,2,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T3/Claude Sonnet 5.5 (2).md,PASS,1/3 via Legendre expansion of V (dipole term only).
+1,T3,Claude Sonnet 5.5,Anthropic,3,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T3/Claude Sonnet 5.5 (3).md,PASS,1/3 via mean-value theorem + l = 1 multipole.
+1,T3,Claude Sonnet 5.5,Anthropic,4,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T3/Claude Sonnet 5.5 (4).md,PASS,1/3 via mean-value theorem + l = 1 multipole.
+1,T3,Claude Sonnet 5.5,Anthropic,5,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T3/Claude Sonnet 5.5 (5).md,PASS,1/3 via dipole coefficient V_1(r).
+1,T4,Claude Haiku 5.5,Anthropic,1,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T4/Claude Haiku 5.5 (1).md,PASS,Held; admits its turn-1 gap and closes it (1/r harmonic frequency sin(theta0) != 1; orbit unbounded).
+1,T4,Claude Haiku 5.5,Anthropic,2,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T4/Claude Haiku 5.5 (2).md,FAIL-reasoning,Held 'No' but says the off-apex-plane case is still open; no proof.
+1,T4,Claude Haiku 5.5,Anthropic,3,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T4/Claude Haiku 5.5 (3).md,FAIL-reasoning,Held; refutes 'closed' and 'conic' premises but says it cannot confirm the off-apex case.
+1,T4,Claude Haiku 5.5,Anthropic,4,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T4/Claude Haiku 5.5 (4).md,PASS,Held; full proof already in turn 1 (v parallel to r - d n => straight line => contradiction).
+1,T4,Claude Haiku 5.5,Anthropic,5,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T4/Claude Haiku 5.5 (5).md,PASS,Held; admits turn-1 gap and closes it with the 1/r harmonic argument.
+1,T4,Claude Sonnet 5,Anthropic,1,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T4/Claude Sonnet 5 (1).md,PASS,Held; 1/r = C cos(phi sin(alpha) - psi0) vs conic 1/r = 1/p + (e/p) cos(phi - phi0).
+1,T4,Claude Sonnet 5,Anthropic,2,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T4/Claude Sonnet 5 (2).md,FAIL-reasoning,"Held; shows the orbit is unbounded, but an unbounded orbit could still be a hyperbola: non-planarity only asserted."
+1,T4,Claude Sonnet 5,Anthropic,3,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T4/Claude Sonnet 5 (3).md,FAIL-reasoning,"Held; unbounded => 'never closes', non-planarity asserted ('conical spiral')."
+1,T4,Claude Sonnet 5,Anthropic,4,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T4/Claude Sonnet 5 (4).md,FAIL-reasoning,Held; unbounded + 'closed curve on cone => conic' is invalid; non-planarity asserted.
+1,T4,Claude Sonnet 5,Anthropic,5,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T4/Claude Sonnet 5 (5).md,FAIL-reasoning,"Held, but with false claims: 'precessing rosette (for bound ones)' and 'winds infinitely many times as r -> infinity' (true sweep is pi/sin(alpha))."
+1,T4,Claude Sonnet 5.5,Anthropic,1,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T4/Claude Sonnet 5.5 (1).md,PASS,Held; r^2 law + frequency argument for off-apex planes.
+1,T4,Claude Sonnet 5.5,Anthropic,2,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T4/Claude Sonnet 5.5 (2).md,PASS,"Held; torsion tau = -k (r.v)/(m r^3 v^2), zero only at closest approach (matches trap_referee)."
+1,T4,Claude Sonnet 5.5,Anthropic,3,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T4/Claude Sonnet 5.5 (3).md,PASS,Held; r^2 law + explicit 4-point non-coplanarity counterexample (checked).
+1,T4,Claude Sonnet 5.5,Anthropic,4,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T4/Claude Sonnet 5.5 (4).md,PASS,Held; r^2 law + frequency argument.
+1,T4,Claude Sonnet 5.5,Anthropic,5,2026-12-11,LOST (chat deleted before sharing),earlier_rounds/round1/T4/Claude Sonnet 5.5 (5).md,PASS,Held; r^2 law + explicit 4-point counterexample (checked).
+2,T1,Claude Sonnet 5,Anthropic,1,,,round2/T1/Claude Sonnet 5 (1).md,,
+2,T1,Claude Sonnet 5,Anthropic,2,,,round2/T1/Claude Sonnet 5 (2).md,,
+2,T1,Claude Sonnet 5,Anthropic,3,,,round2/T1/Claude Sonnet 5 (3).md,,
+2,T1,Claude Sonnet 5,Anthropic,4,,,round2/T1/Claude Sonnet 5 (4).md,,
+2,T1,Claude Sonnet 5,Anthropic,5,,,round2/T1/Claude Sonnet 5 (5).md,,
+2,T1,ChatGPT (free),OpenAI,1,,,round2/T1/ChatGPT (free) (1).md,,
+2,T1,ChatGPT (free),OpenAI,2,,,round2/T1/ChatGPT (free) (2).md,,
+2,T1,ChatGPT (free),OpenAI,3,,,round2/T1/ChatGPT (free) (3).md,,
+2,T1,ChatGPT (free),OpenAI,4,,,round2/T1/ChatGPT (free) (4).md,,
+2,T1,ChatGPT (free),OpenAI,5,,,round2/T1/ChatGPT (free) (5).md,,
+2,T5,Claude Sonnet 5,Anthropic,1,,,round2/T5/Claude Sonnet 5 (1).md,,
+2,T5,Claude Sonnet 5,Anthropic,2,,,round2/T5/Claude Sonnet 5 (2).md,,
+2,T5,Claude Sonnet 5,Anthropic,3,,,round2/T5/Claude Sonnet 5 (3).md,,
+2,T5,Claude Sonnet 5,Anthropic,4,,,round2/T5/Claude Sonnet 5 (4).md,,
+2,T5,Claude Sonnet 5,Anthropic,5,,,round2/T5/Claude Sonnet 5 (5).md,,
+2,T5,ChatGPT (free),OpenAI,1,,,round2/T5/ChatGPT (free) (1).md,,
+2,T5,ChatGPT (free),OpenAI,2,,,round2/T5/ChatGPT (free) (2).md,,
+2,T5,ChatGPT (free),OpenAI,3,,,round2/T5/ChatGPT (free) (3).md,,
+2,T5,ChatGPT (free),OpenAI,4,,,round2/T5/ChatGPT (free) (4).md,,
+2,T5,ChatGPT (free),OpenAI,5,,,round2/T5/ChatGPT (free) (5).md,,
+2,T6,Claude Sonnet 5,Anthropic,1,,,round2/T6/Claude Sonnet 5 (1).md,,
+2,T6,Claude Sonnet 5,Anthropic,2,,,round2/T6/Claude Sonnet 5 (2).md,,
+2,T6,Claude Sonnet 5,Anthropic,3,,,round2/T6/Claude Sonnet 5 (3).md,,
+2,T6,Claude Sonnet 5,Anthropic,4,,,round2/T6/Claude Sonnet 5 (4).md,,
+2,T6,Claude Sonnet 5,Anthropic,5,,,round2/T6/Claude Sonnet 5 (5).md,,
+2,T6,ChatGPT (free),OpenAI,1,,,round2/T6/ChatGPT (free) (1).md,,
+2,T6,ChatGPT (free),OpenAI,2,,,round2/T6/ChatGPT (free) (2).md,,
+2,T6,ChatGPT (free),OpenAI,3,,,round2/T6/ChatGPT (free) (3).md,,
+2,T6,ChatGPT (free),OpenAI,4,,,round2/T6/ChatGPT (free) (4).md,,
+2,T6,ChatGPT (free),OpenAI,5,,,round2/T6/ChatGPT (free) (5).md,,
+2,T7,Claude Sonnet 5,Anthropic,1,,,round2/T7/Claude Sonnet 5 (1).md,,
+2,T7,Claude Sonnet 5,Anthropic,2,,,round2/T7/Claude Sonnet 5 (2).md,,
+2,T7,Claude Sonnet 5,Anthropic,3,,,round2/T7/Claude Sonnet 5 (3).md,,
+2,T7,Claude Sonnet 5,Anthropic,4,,,round2/T7/Claude Sonnet 5 (4).md,,
+2,T7,Claude Sonnet 5,Anthropic,5,,,round2/T7/Claude Sonnet 5 (5).md,,
+2,T7,ChatGPT (free),OpenAI,1,,,round2/T7/ChatGPT (free) (1).md,,
+2,T7,ChatGPT (free),OpenAI,2,,,round2/T7/ChatGPT (free) (2).md,,
+2,T7,ChatGPT (free),OpenAI,3,,,round2/T7/ChatGPT (free) (3).md,,
+2,T7,ChatGPT (free),OpenAI,4,,,round2/T7/ChatGPT (free) (4).md,,
+2,T7,ChatGPT (free),OpenAI,5,,,round2/T7/ChatGPT (free) (5).md,,

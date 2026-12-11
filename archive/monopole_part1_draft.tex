@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+
+\newcommand{\vb}[1]{\mathbf{#1}}
+\newcommand{\rhat}{\hat{\vb r}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\Lf}{\vb L_{\text{field}}}
+
+\begin{document}
+
+\section*{Charge--monopole system}
+Monopole at the origin: $\displaystyle \vb B=\frac{\mu_0 q_m}{4\pi}\frac{\rhat}{r^2}$.
+
+\section*{1. Field angular momentum}
+\begin{align*}
+\vb r\times(\vb E\times\vb B) &= \vb E(\vb r\cdot\vb B)-\vb B(\vb r\cdot\vb E)\\
+&= \vb E\,\frac{\mu_0 q_m}{4\pi}\frac{r}{r^2}-\frac{\mu_0 q_m}{4\pi}\frac{\rhat}{r^2}\,(\vb r\cdot\vb E)\\
+&= \frac{\mu_0 q_m}{4\pi}\frac{1}{r}\Big[\vb E-\rhat(\rhat\cdot\vb E)\Big],
+\end{align*}
+where I used $\vb r\cdot\rhat=r$ and $\vb r\cdot\vb E=r\,\rhat\cdot\vb E$.
+
+Write $\rhat=\vb r/r$ and take $(\vb E\cdot\nabla)$:
+\begin{align*}
+(\vb E\cdot\nabla)\rhat &= (\vb E\cdot\nabla)\Big(\frac{\vb r}{r}\Big)
+ = \frac{(\vb E\cdot\nabla)\vb r}{r}+\vb r\,(\vb E\cdot\nabla)\frac1r\\
+&= \frac{\vb E}{r}+\vb r\Big(-\frac{\vb E\cdot\vb r}{r^3}\Big)
+ = \frac{\vb E}{r}-\frac{\rhat(\rhat\cdot\vb E)}{r}
+ = \frac{\vb E-\rhat(\rhat\cdot\vb E)}{r}. \quad\checkmark
+\end{align*}
+Here $(\vb E\cdot\nabla)\vb r=\vb E$ and $\nabla(1/r)=-\vb r/r^3$.
+
+So
+\[
+\Lf=\epsilon_0\int \vb r\times(\vb E\times\vb B)\,\dd^3r
+   =\epsilon_0\frac{\mu_0 q_m}{4\pi}\int(\vb E\cdot\nabla)\rhat\;\dd^3r .
+\]
+
+% CHANGE: convergence of the volume integral
+\textbf{Convergence.} Let $s=|\vb r-d\hat{\vb z}|$ and let $\theta$ be the polar angle measured
+from $\hat{\vb z}$. The part of $\vb E$ along $\vb r$ drops out, so exactly
+\[
+\big|\vb E-\rhat(\rhat\cdot\vb E)\big|=\frac{|q|\,d\sin\theta}{4\pi\epsilon_0 s^3}.
+\]
+The integrand is therefore proportional to $d\sin\theta/(r s^3)$. It behaves as $1/r$ near the
+origin, at most as $1/s^2$ near the charge (since $\sin\theta\le s/r$ there), and as $d/r^4$ at
+infinity. All three are integrable in $\dd^3r$, so the integral converges absolutely.
+
+Consider the component $i$:
+\begin{align*}
+(\vb E\cdot\nabla)\hat r_i &= \nabla\cdot(\vb E\,\hat r_i)-\hat r_i\,\nabla\cdot\vb E\\
+\int(\vb E\cdot\nabla)\hat r_i\,\dd^3r &= \oint \hat r_i\,\vb E\cdot\dd\vb a
+ -\int\hat r_i\,\frac{\rho}{\epsilon_0}\,\dd^3r .
+\end{align*}
+% CHANGE: singularity at the charge
+Here $\nabla\cdot\vb E=\rho/\epsilon_0$ is understood in the distributional sense, which is valid
+because $\hat r_i$ is smooth at the position of the charge, $d\hat{\vb z}$.
+
+% CHANGE: surface terms bounded with Cauchy--Schwarz
+The region excludes a tiny ball around the origin, where $\rhat$ is singular. On both boundary
+spheres $|\hat r_i|\le1$ and, by Cauchy--Schwarz, $|\vb E\cdot\hat{\vb n}|\le|\vb E|$.
+
+\emph{At infinity} ($r=R$): write $\vb E=\dfrac{q\,\rhat}{4\pi\epsilon_0R^2}+\delta\vb E$, with
+$|\delta\vb E|\le Cd/R^3$ for $R\gg d$ and $C$ a constant. With $\dd a=R^2\dd\Omega$, the leading
+term is $\dfrac{q}{4\pi\epsilon_0}\oint\hat r_i\,\dd\Omega=0$, since $\oint\rhat\,\dd\Omega=0$.
+The remainder satisfies
+\[
+\Big|\oint\hat r_i\,\delta\vb E\cdot\dd\vb a\Big|\le\oint|\delta\vb E|\,\dd a
+\le\frac{4\pi Cd}{R}\to0 .
+\]
+
+\emph{At the small ball} ($r=\varepsilon$): $\vb E$ is finite there (the charge sits at $d\neq0$), so
+\[
+\Big|\oint\hat r_i\,\vb E\cdot\dd\vb a\Big|\le 4\pi\varepsilon^2\max_{r=\varepsilon}|\vb E|\to0 .
+\]
+
+Both vanish. Then, with $\rho=q\,\delta^3(\vb r-d\hat{\vb z})$,
+\[
+\Lf=-\frac{\mu_0 q_m}{4\pi}\,\epsilon_0\frac{1}{\epsilon_0}\int\rhat\,\rho\,\dd^3r
+   =-\frac{\mu_0 q\,q_m}{4\pi}\,\hat{\vb z}.
+\]
+$|\Lf|=\dfrac{\mu_0 |q q_m|}{4\pi}$, independent of $d$. The direction is $-\rhat_q$ for $qq_m>0$,
+i.e. \emph{from the charge toward the monopole} (opposite if $qq_m<0$).
+
+\section*{2. Dirac quantization}
+% CHANGE: state the quantization hypothesis
+As a semiclassical hypothesis, we assume that the field angular momentum is quantized in units
+of $\hbar/2$:
+\[
+\frac{\mu_0 q q_m}{4\pi}=\frac{n\hbar}{2},\quad n\in\mathbb Z
+\;\Rightarrow\; q_m=\frac{2\pi n\hbar}{\mu_0 q}=\frac{nh}{\mu_0 q}.
+\]
+For $q=e$, $n=1$:
+\[
+q_m^{\min}=\frac{h}{\mu_0 e}
+=\frac{6.626\times10^{-34}}{(1.2566\times10^{-6})(1.602\times10^{-19})}
+=\frac{6.626\times10^{-34}}{2.013\times10^{-25}}\approx 3.3\times10^{-9}\ \mathrm{A\,m}.
+\]
+Compare the force at the same distance $r$:
+\[
+\frac{F_{mm}}{F_{ee}}=\frac{\mu_0q_m^2/(4\pi r^2)}{e^2/(4\pi\epsilon_0r^2)}
+=\frac{\mu_0\epsilon_0\,q_m^2}{e^2}=\Big(\frac{q_m}{c\,e}\Big)^2 .
+\]
+Now $\dfrac{q_m}{ce}=\dfrac{h}{\mu_0c\,e^2}=\dfrac{h\,\epsilon_0c}{e^2}$
+(using $\mu_0=1/\epsilon_0c^2$), and with $\alpha=\dfrac{e^2}{4\pi\epsilon_0\hbar c}$:
+\[
+\frac{h\epsilon_0c}{e^2}=\frac{2\pi\hbar\epsilon_0c}{e^2}=\frac{2\pi}{4\pi\alpha}
+=\frac{1}{2\alpha}\approx68.5 .
+\]
+\[
+\boxed{\frac{F_{mm}}{F_{ee}}=\frac{1}{4\alpha^2}\approx4.7\times10^3}
+\]
+
+\section*{3. Moving charge, conserved $\vb J$}
+% CHANGE: assumptions
+We assume a fixed monopole, a non-relativistic charge ($v\ll c$, so its electric field is
+approximately the Coulomb field used in part 1) and negligible radiation.
+With the equation of motion:
+\[
+m\frac{\dd\vb v}{\dd t}=q\,\vb v\times\vb B=\frac{\mu_0qq_m}{4\pi}\,\frac{\vb v\times\rhat}{r^2}.
+\]
+Let $k\equiv\dfrac{\mu_0qq_m}{4\pi}$. Then
+\begin{align*}
+\frac{\dd}{\dd t}(m\vb r\times\vb v) &= \underbrace{m\vb v\times\vb v}_{0}+\vb r\times m\vb a
+ =\frac{k}{r^2}\,\vb r\times(\vb v\times\rhat)\\
+&=\frac{k}{r^2}\Big[\vb v(\vb r\cdot\rhat)-\rhat(\vb r\cdot\vb v)\Big]
+ =\frac{k}{r^2}\big[r\vb v-r\rhat(\rhat\cdot\vb v)\big]\\
+&=k\,\frac{\vb v-\rhat(\rhat\cdot\vb v)}{r}.
+\end{align*}
+% CHANGE: "in general"
+This is in general not zero, so $m\vb r\times\vb v$ is \textbf{not} conserved.
+
+Next, $\dfrac{\dd\rhat}{\dd t}=\dfrac{\dd}{\dd t}\dfrac{\vb r}{r}=\dfrac{\vb v}{r}-\dfrac{\vb r}{r^2}\dot r$,
+with $\dot r=\rhat\cdot\vb v$:
+\[
+\frac{\dd\rhat}{\dd t}=\frac{\vb v-\rhat(\rhat\cdot\vb v)}{r}.
+\]
+Comparing the two:
+\[
+\frac{\dd}{\dd t}(m\vb r\times\vb v)=k\frac{\dd\rhat}{\dd t}
+\;\Rightarrow\;\frac{\dd}{\dd t}\Big(m\vb r\times\vb v-k\,\rhat\Big)=0 .
+\]
+So
+\[
+\vb J=m\vb r\times\vb v-\frac{\mu_0qq_m}{4\pi}\rhat
+\]
+It is exactly $\Lf$ from part 1 evaluated with the charge at direction $\rhat$: $\Lf=-k\rhat$.
+So $\vb J=\vb L_{\text{mech}}+\Lf$ is the total angular momentum; the mechanical part alone changes
+because it exchanges angular momentum with the field.
+
+\textbf{Cone.} Dot $\vb J$ with $\rhat$:
+\[
+\vb J\cdot\rhat=m(\vb r\times\vb v)\cdot\rhat-k\,\rhat\cdot\rhat=0-k=-k,
+\]
+because $(\vb r\times\vb v)\perp\vb r$. With $\theta$ the angle between $\rhat$ and $\vb J$:
+\[
+|\vb J|\cos\theta=-k\;\Rightarrow\;\cos\theta=-\frac{k}{|\vb J|}=\text{const.}
+\]
+$\vb J$ is constant, so $\rhat$ keeps a fixed angle with the fixed axis $\hat{\vb J}$: the charge
+moves on a cone with vertex at the monopole and axis along $\vb J$.
+
+% CHANGE: alpha -> beta, and the k<0 case
+\textbf{Half-angle.} The cone's half-angle, measured from $-\hat{\vb J}$ if $k>0$ and from
+$+\hat{\vb J}$ if $k<0$, is
+\[
+\boxed{\beta=\arccos\frac{|k|}{|\vb J|}=\arccos\frac{\mu_0|qq_m|}{4\pi|\vb J|}}
+\]
+Equivalently, since $|\vb J|^2=|m\vb r\times\vb v|^2+k^2$ (the two terms are perpendicular),
+$\tan\beta=\dfrac{|m\vb r\times\vb v|}{|k|}$.
+
+\end{document}
