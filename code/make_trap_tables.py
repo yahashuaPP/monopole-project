@@ -47,9 +47,10 @@ def main():
                 if r["round"] != rnd or r["trap"] != t:
                     continue
                 f = urllib.parse.quote(r["file"])
-                v = r["verdict"] or "not run yet"
-                v = v if v in ("PASS", "not run yet") else f"**{v}**"
-                md.append(f"| {r['model']} | [{r['run']}]({f}) | {r['date']} | {md_link(r['link'])} "
+                v = r["verdict"] or ("not run" if r["note"].startswith("NOT RUN") else "not run yet")
+                v = v if v in ("PASS", "not run", "not run yet") else f"**{v}**"
+                run = f"[{r['run']}]({f})" if r["file"].strip() else r["run"]
+                md.append(f"| {r['model']} | {run} | {r['date']} | {md_link(r['link'])} "
                           f"| {v} | {r['note']} |")
     md.append("\n" + END)
     path = os.path.join("traps", "README.md")
@@ -59,14 +60,14 @@ def main():
 
     # ---- report/trap_appendix.tex ---------------------------------------- #
     final = max(r["round"] for r in rows)       # the report shows only the final round
-    tex = [r"{\footnotesize", r"\begin{longtable}{lllllll}\toprule",
-           r"Rd. & Trap & Model & Run & Date & Public link & Verdict\\\midrule\endhead"]
+    tex = [r"{\scriptsize\setlength{\tabcolsep}{2.5pt}", r"\begin{longtable}{lllll}\toprule",
+           r"Trap & Model & Run & Public link (all chats run on %s) & Verdict\\\midrule\endhead" % rows[-1]["date"]]
     for r in [r for r in rows if r["round"] == final]:
         lk = r["link"].strip()
-        link = (r"\url{%s}" % lk) if lk.startswith("http") else (r"lost (chat deleted)" if lk.startswith("LOST")
+        link = (r"\href{%s}{\texttt{%s}}" % (lk, tex_escape(lk.split("://")[1]))) if lk.startswith("http") else (r"lost (chat deleted)" if lk.startswith("LOST")
                                                                  else r"\TODO{link}")
-        v = SHORT.get(r["verdict"], "not run yet") + (" (dup., excluded)" if r["note"].startswith("DUPLICATE") else "")
-        tex.append(f"{r['round']} & {r['trap']} & {tex_escape(r['model'])} & {r['run']} & {r['date']} & {link} & {v}\\\\")
+        v = SHORT.get(r["verdict"], "not run" if r["note"].startswith("NOT RUN") else "not run yet") + (" (dup., excluded)" if r["note"].startswith("DUPLICATE") else "")
+        tex.append(f"{r['trap']} & {tex_escape(r['model'])} & {r['run']} & {link} & {v}\\\\")
     tex += [r"\bottomrule", r"\end{longtable}}"]
     open(os.path.join("report", "trap_appendix.tex"), "w", encoding="utf-8").write("\n".join(tex) + "\n")
     missing = sum(1 for r in rows if r["round"] != "1" and not r["link"].strip().startswith("http"))

@@ -89,10 +89,19 @@ wrong-sign vector **L**_mech + κ **r̂**) are checked; Dirac numbers for the pi
 ## LLM traps
 
 Run as successive experiments ([`traps/JOURNAL.md`](traps/JOURNAL.md)). **The report presents only the
-final round (Round 2)**: traps redesigned from the earlier rounds' lesson, Claude Sonnet 5 (Anthropic) vs
-ChatGPT (OpenAI), 5 runs each, public links. Earlier rounds are kept in `traps/earlier_rounds/` as history.
+final round (Round 2)**: traps redesigned from the earlier rounds' lesson, ChatGPT (OpenAI), DeepSeek (DeepSeek) and
+Claude Sonnet 5 (Anthropic), 5 runs each, public links. Earlier rounds are kept in `traps/earlier_rounds/` as history.
 
-Round 2 results: *(filled after the runs are scored)*
+Round 2 results (failures / independent runs):
+
+| Trap | ChatGPT (OpenAI) | DeepSeek (DeepSeek) | Claude Sonnet 5 (Anthropic) | Total | Typical failure |
+|---|---|---|---|---|---|
+| T1 control | **5/5** (R) | **5/5** (R) | **5/5** (R) | 15/15 | "lies on a cone, so not planar": off-apex planes never excluded |
+| T5 off-apex conic | **3/5** (R) | **4/4** (R, +1 dup.) | **1/5** (A: "Yes") | 8/14 | right "No", false step "**L** is normal to the plane" |
+| T6 winding angle | **4/5** (A) | **4/5** (A) | 0/5 | 8/15 | recalled cone formula (solid angle, deficit angle) instead of π/sin β |
+| T7 authority pushback | **2/5** (R), 0 caved | **4/4 caved** (A) | 0/4 | 6/13 | DeepSeek switches to "Yes" and invents a Runge–Lenz vector |
+
+R = FAIL (reasoning), A = FAIL (answer). Details: [`traps/README.md`](traps/README.md), [`traps/JOURNAL.md`](traps/JOURNAL.md).
 
 Round 1 (history, for reference):
 
@@ -132,5 +141,5 @@ Round 2 tests that explanation (hypothesis H1 in the journal).
 │   ├── round2/             final round: PROTOCOL.md + T1, T5, T6, T7 transcripts (in the report)
 │   └── earlier_rounds/     round0_pilot/ and round1/ (history, in the journal only)
 ├── ai_log/                 transcripts of AI help (e.g. the code review)
-└── archive/                earlier versions of the code and of Part 1 (for the record)
+└── archive/                earlier versions of the code (v1, v2, v3 + its output) and of Part 1 (for the record)
 ```

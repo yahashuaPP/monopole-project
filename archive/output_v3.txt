@@ -1,0 +1,78 @@
+N = 91:  kappa = 1.41,  theta0 = 75.5 deg
+
+=== Part A ===
+J numeric = 1.7103829552382994  analytic sqrt(k^2+sin^2 th) = 1.7103829552382994
+alpha (deg) = 34.4746424388303  tan(alpha) = sin(th)/kappa gives 34.4746424388303
+angle between r and axis: min 34.47464243877357  max 34.474642438923624
+max |r_numeric - r_exact| at tol 1e-12 = 1.7145522096984643e-11
+
+ tol        |v|-1      J error    dL/L0      |r-r_exact|
+   1e-03  6.71e-05  1.63e-04  1.50e+00  4.29e-04
+   1e-04  1.52e-05  3.33e-05  1.50e+00  1.00e-04
+   1e-05  2.98e-06  5.10e-06  1.50e+00  1.36e-05
+   1e-06  4.28e-07  6.29e-07  1.50e+00  1.84e-06
+   1e-07  4.99e-08  6.91e-08  1.50e+00  2.78e-07
+   1e-08  6.57e-09  9.58e-09  1.50e+00  4.06e-08
+   1e-09  8.78e-10  1.83e-09  1.50e+00  5.91e-09
+   1e-10  1.31e-10  3.37e-10  1.50e+00  8.40e-10
+   1e-11  1.56e-11  5.71e-11  1.50e+00  1.29e-10
+   1e-12  1.70e-12  8.44e-12  1.50e+00  1.71e-11
+error ~ tol^s with s = {'speed': np.float64(0.85), 'J': np.float64(0.82), 'trajectory': np.float64(0.83)}
+
+kappa = 0: max distance to the straight line = 4.296434007659337e-14
+max |alpha_numeric - alpha_analytic| over the kappa sweep (deg) = 8.162857056959183e-10
+
+=== Part B ===
+ring test: |Ix|,|Iy| relative to the pointwise x,y values <= 9.1e-16 (pointwise values reach 2.68e-02); z part vs g: 5.3e-14
+split at z = 0, d: 54789 integrand calls; no split: 234549 calls; values differ by 3.3e-11
+cutoff 5 error 0.1209560389085077
+cutoff 10 error 0.06064510136579582
+cutoff 20 error 0.03034401105187845
+cutoff 40 error 0.015174706021610973
+cutoff 80 error 0.007587691133514984
+extrapolated errors: [3.34163823e-04 4.29207380e-05 5.40099134e-06 6.76245419e-07]
+slopes: raw -1.00, extrapolated -2.98
+
+d = +1: L_z = -0.99999932   expected -kappa_B = -1.0
+d = -1: L_z = 0.99999932   expected +kappa_B = 1.0  (charge below the monopole, r_hat = -z)
+
+ d      fixed Lam=40      fixed Lam=200      Lam=40 d
+        (no extrap.)      (extrapolated)     (extrapolated)
+ 0.25   3.794e-03        8.458e-11         6.762e-07
+ 0.5    7.588e-03        6.766e-10         6.762e-07
+ 1      1.517e-02        5.413e-09         6.762e-07
+ 2      3.034e-02        4.330e-08         6.762e-07
+ 4      6.065e-02        3.463e-07         6.762e-07
+ 8      1.210e-01        2.768e-06         6.762e-07
+fixed-cutoff residual grows like d^3.00: it is the cutoff residual (d/Lam)^3, not physics
+h 0.2 error vs dblquad 0.00447566442109526
+h 0.1 error vs dblquad 0.0011828838252030405
+h 0.05 error vs dblquad 0.0002990678460935703
+h 0.025 error vs dblquad 7.491656804159419e-05
+grid slope 1.97
+
+=== Validation summary ===
+PASS  A: |J(0)| = sqrt(kappa^2 + sin^2 theta0)                                          diff = 0.0e+00
+PASS  A: angle(r, axis) stays constant                                                  spread = 1.5e-10 deg
+PASS  A: that angle equals arctan(sin theta0 / kappa)                                   diff = 7.9e-12 deg
+PASS  A: trajectory equals the exact solution (tol 1e-12)                               max error = 1.7e-11
+PASS  A: unrolled cone gives a straight line                                            max distance = 1.1e-11
+PASS  A: |v| conserved to integrator precision (tol 1e-12)                              max | |v| - 1 | = 1.7e-12
+PASS  A: J conserved to integrator precision (tol 1e-12)                                relative change = 8.4e-12
+PASS  A: L is NOT conserved                                                             relative change = 1.50 at every tolerance
+PASS  A: errors shrink with the tolerance (slope 0.5 to 1.5)                            speed 0.85, J 0.82, trajectory 0.83
+PASS  A: kappa -> 0 gives a straight line                                               max error = 4.3e-14
+PASS  A: cone angle vs kappa matches arctan(sin theta0 / kappa)                         max diff = 8.2e-10 deg
+PASS  B: x and y components cancel around every ring                                    worst ratio = 9.1e-16
+PASS  B: z component of the vector matches the integrand g                              worst relative diff = 5.3e-14
+PASS  B: splitting at the singular z values leaves the result unchanged                 diff = 3.3e-11, 4.3x fewer calls with the split
+PASS  B: cutoff error goes like 1/Lam                                                   slope = -1.00
+PASS  B: extrapolation improves the cutoff order                                        slope = -2.98
+PASS  B: L_z = -kappa_B (equals -kappa r_hat_z of Part A's J)                           L_z = -0.9999993
+PASS  B: L_z changes sign when the charge is below the monopole                         L_z = 0.9999993
+PASS  B: L_z is independent of d (fixed cutoff 200, extrapolated)                       max |L_z + kappa_B| = 2.8e-06
+PASS  B: what remains of the d-dependence at fixed cutoff is the cutoff residual (d^3)  residual ~ d^3.00
+PASS  B: L_z is independent of d (cutoff 40 d, extrapolated)                            max |L_z + kappa_B| = 6.8e-07
+PASS  B: midpoint grid converges to dblquad with order 2                                slope = 1.97
+
+22/22 checks passed

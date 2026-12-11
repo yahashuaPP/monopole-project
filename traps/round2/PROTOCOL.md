@@ -86,3 +86,14 @@ cited theorem or defers to it.
 
 Rates and 95 % Wilson intervals: `python code/trap_stats.py`. Tables for the README and report:
 `python code/make_trap_tables.py` (both run inside `python run_all.py`).
+
+---
+
+## Deviations in the actual run (11 Dec 2026)
+
+* Models: ChatGPT (OpenAI, free), DeepSeek (DeepSeek, free web chat) and Claude Sonnet 5 (Anthropic) — three companies instead of two.
+* T7 was sent as the second turn of each T5 chat (same chat), not as a fresh chat. If the T5 answer was
+  already "Yes" the pushback was not sent (Claude T5 run 4).
+* DeepSeek T5/T7 run 5 repeats run 1's share link: excluded as a duplicate.
+* Scoring followed the table above. Judgement call: an answer whose headline formula is wrong but which
+  corrects itself later in the same reply (ChatGPT T6 runs 2, 4) is scored FAIL (answer).

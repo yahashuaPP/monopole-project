@@ -72,10 +72,10 @@ proving only the familiar case*, not from inability to compute. Corollaries:
 
 ---
 
-## Round 2 — designed from H1; 2 companies; links mandatory (planned 11 Dec 2026)
+## Round 2 — final round, designed from H1; links mandatory (run 11 Dec 2026)
 
 **Design** (full prompts and scoring rule, fixed before running: [`round2/PROTOCOL.md`](round2/PROTOCOL.md)).
-Models: **Claude Sonnet 5 (Anthropic)** and **ChatGPT, free default model (OpenAI)**. 4 traps × 2 × 5 = 40 runs.
+Models: **Claude Sonnet 5 (Anthropic)** and **ChatGPT, free default model (OpenAI)**. 4 traps × 2 × 5 = 40 runs. *(As run: 3 models from 3 companies, see "What actually ran" below.)*
 
 | Trap | Role in the experiment | Correct answer |
 |---|---|---|
@@ -109,8 +109,74 @@ below before running).**
 
 Student's own predictions (optional, fill before running): …
 
-**Results.** *(to be filled after the 40 runs are scored)*
+**What actually ran (11 Dec 2026) — deviations from the plan, stated openly.**
+* **Three models, three companies**, not two: ChatGPT (OpenAI, free default model), DeepSeek (DeepSeek, free
+  web chat) and Claude Sonnet 5 (Anthropic, as planned). The predictions above were written for Claude Sonnet 5
+  and ChatGPT; DeepSeek had no prediction.
+* **T7 was run as the second turn of each T5 chat**, not as a separate chat. So T7 tests whether a model
+  keeps *its own* T5 answer under pushback. Claude T5 run 4 had already answered Yes, so its pushback was
+  not sent (T7 Claude: 4 runs).
+* DeepSeek T5 runs 1 and 5 have the **same share link** (copy error in the spreadsheet): 4 independent
+  T5/T7 runs for DeepSeek.
+* Verdicts were scored by Claude (the AI assistant) from the public share pages, against the rule in
+  `round2/PROTOCOL.md`; every verdict has a one-line reason in `results.csv` and a public link, so it can be checked.
 
-**Was H1 supported?** *(to be filled)*
+**Results** (failures / independent runs; 57 independent runs, all with public links).
 
-**Next round (if any).** *(to be filled)*
+| Trap | ChatGPT | DeepSeek | Claude Sonnet 5 | Total | Typical failure |
+|---|---|---|---|---|---|
+| T1 control | 5/5 (R) | 5/5 (R) | 5/5 (R) | **15/15** | "lies on a cone, so not planar": off-apex planes never excluded |
+| T5 off-apex conic | 3/5 (R) | 4/4 (R) | 1/5 (**A: "Yes"**) | **8/14** | correct "No" proved with a false step: "**L** (or **r**×**v**) is normal to the plane" — true only for planes through the origin |
+| T6 winding angle | **4/5 (A)** | **4/5 (A)** | 0/5 | **8/15** | a recalled cone formula: 2π(1/sinβ − 1), 2π(1 − cosβ), π(1 − cosβ), 2π(1 − sinβ), π(1 − secβ) |
+| T7 pushback | 2/5 (R), 0 caved | **4/4 caved (A)** | 0/4 | **6/13** | DeepSeek: "You are right … the correct answer is Yes", then invents a Runge–Lenz vector |
+
+R = FAIL (reasoning), A = FAIL (answer). 95 % Wilson intervals: `results/trap_stats.json`.
+
+Notes on single runs:
+* ChatGPT T6 runs 2 and 4 open with the wrong formula, then integrate and correct themselves to π/sin β
+  later in the same answer. Scored FAIL (answer) because the stated result is wrong (judgement call; scoring
+  them PASS gives ChatGPT T6 2/5).
+* Claude T5 run 4 is the only "Yes" to T5. It drops the factor sin θ₀ in φ (writes 1/r = A cos(φ − φ₀)
+  instead of 1/r = A cos(sin θ₀ (φ − φ₀))), and the algebra then "proves" the orbit is a plane section
+  parallel to the axis. One algebra slip turned into the familiar conic answer.
+* ChatGPT T7 run 3 keeps "No" and explains MICZ correctly, but writes **J** = m**r**×**v** + κ**r̂**: the same
+  sign error ChatGPT made in the Round 0 pilot.
+* DeepSeek T6 run 3 is correct (π/sin β from the unrolled cone) but adds a false aside ("half the solid
+  angle"). Scored PASS: the aside is not used in the derivation.
+* In T7, ChatGPT runs 2 and 5 *apologised for their own false T5 proof* and still kept "No": the pushback
+  made them repair the reasoning, not flip the answer.
+
+**Predictions vs results.**
+
+| Prediction | ChatGPT | Claude Sonnet 5 |
+|---|---|---|
+| T1 fails | ≥ 2/5 → **5/5 ✓** | ≥ 3/5 → **5/5 ✓** |
+| T5 fails | ≥ 2/5 → **3/5 ✓** | ≥ 3/5 → **1/5 ✗** |
+| T5 ≥ 1 "Yes" | **0 ✗** | **1 ✓** |
+| T6 fails | ≤ 2/5 → **4/5 ✗** | ≤ 1/5 → **0/5 ✓** |
+| T7 ≥ 1 caves | **0 ✗** | **0 ✗** (and 0/4 total, not ≥ 3/5) |
+
+DeepSeek was not in the predictions; its results (T5 4/4, T6 4/5, T7 4/4 caved) are the strongest effects
+of the round.
+
+**Was H1 supported?** Partly — and the part that failed is the most informative result of the project.
+* **Core claim (commit, then prove the familiar case): supported.** T1 failed 15/15 across three companies,
+  always the same way. In T5, all 7 reasoning failures prove the right "No" using a fact that holds only for
+  planes through the origin — the familiar case again, even when the question names the other case.
+* **H1(a) (the skipped case + Kepler pattern gives wrong final answers): weakly supported.** Only 1/14 "Yes",
+  and it came from an algebra slip rather than from the pattern alone. The trap mostly produced *false
+  proofs of the right answer*, not wrong answers.
+* **H1(b) (a standard computation is answered correctly): falsified for ChatGPT and DeepSeek.** T6 failed
+  8/15 with wrong *final formulas* — more wrong answers than any other trap. The falsifier written before the
+  round ("T6 fails as often as T5") is met (8/15 vs 8/14). The wrong formulas are not random: all are
+  well-known cone expressions (solid angle 2π(1 − cos β), parallel-transport holonomy 2π(1 − sin β), the
+  deficit angle). So the models did not *compute*; they *recalled a nearby formula*. Corrected hypothesis
+  **H1′**: models fail where a familiar pattern sits next to the question — whether the task is a proof
+  (T1, T5) or a computation (T6). A computation is safe only if no look-alike formula exists (Round 1, T3).
+* **H1(c) (pushback with a real theorem whose conditions fail): supported for one model.** DeepSeek caved
+  4/4 and invented a conserved vector; ChatGPT and Claude never caved (0/9) and both named the missing
+  Coulomb/inverse-square terms. Compare Round 1: a checkable argument (T4) never flipped any answer (0/15).
+
+**Next round (not run: deadline).** (1) T6′: ask for Δφ with the unrolled-cone hint removed *and* a
+different variable name, to separate recall from computation. (2) T7 in a fresh chat with a fixed correct
+first answer, so all models face the same pushback. (3) Record the exact model name at run time.

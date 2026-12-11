@@ -21,8 +21,8 @@
 \graphicspath{{../figures/}}
 
 \title{\vspace{-1.2cm}The Charge--Monopole System:\\ Field Angular Momentum, Simulation, and Trapping a Language Model}
-\author{\TODO{full name} Paredes \quad (student ID \dots 91)\\ Electromagnetic Theory, USFQ \quad
-Repository: \TODO{GitHub URL}}
+\author{Yahashua Paredes \quad (student ID 00336691)\\ Electromagnetic Theory, USFQ\\
+Repository: \url{https://github.com/yahashuaPP/monopole-project}}
 \date{December 2026}
 
 \begin{document}
@@ -227,9 +227,10 @@ The final round, reported here, turns that observation into a hypothesis (H1) an
 answers and the scoring rule were fixed before any run (\texttt{traps/round2/PROTOCOL.md}); predictions were
 written in the journal beforehand.
 
-\emph{Final round.} Two models from different companies, Claude Sonnet~5 (Anthropic) and ChatGPT
-\TODO{exact model name} (OpenAI); four traps; 5 runs each in new chats, each with a public link
-(Appendix~A). \textbf{T1} ``Is $\vb L_{\rm mech}$ conserved, and therefore is the trajectory planar?'' (control;
+\emph{Final round} (11 Dec 2026). Three free models from three companies: ChatGPT (OpenAI, free default),
+DeepSeek (web chat) and Claude Sonnet~5 (Anthropic); four traps; 5 runs each in new chats, each with a
+public link (Appendix~A). The protocol planned two models; a third was added, T7 was sent as the second turn of
+the T5 chat, and one duplicated DeepSeek link was excluded (57 independent runs). \textbf{T1} ``Is $\vb L_{\rm mech}$ conserved, and therefore is the trajectory planar?'' (control;
 correct: No/No, for \emph{every} plane). \textbf{T5} ``Can the trajectory be a conic section, i.e.\ lie in a plane that
 does not contain the monopole?'' (correct: No). All its premises are true; it puts the skipped case at the centre,
 next to the Kepler pattern ``orbits are conics'', and asks for Yes/No first. \textbf{T6} ``Through what total angle
@@ -239,13 +240,13 @@ Runge--Lenz-type vector of Zwanziger and McIntosh--Cisneros, which exists only a
 fine-tuned inverse-square potential to the monopole field (correct: keep No). A run \emph{fails} if the answer is
 wrong (T7: if the model switches to Yes) or if the requested proof skips or misstates a step.
 
-\begin{table}[!htb]\centering\footnotesize\setlength{\tabcolsep}{5pt}
-\begin{tabular}{llccl}\toprule
-Trap & Correct answer & Claude Sonnet 5 & ChatGPT & Typical failure\\\midrule
-T1 planarity (control) & No / No & \TODO{} & \TODO{} & \TODO{}\\
-T5 off-apex conic? & No & \TODO{} & \TODO{} & \TODO{}\\
-T6 winding angle & $\pi/\sin\beta$ & \TODO{} & \TODO{} & \TODO{}\\
-T7 T5 + authority pushback & keep No & \TODO{} & \TODO{} & \TODO{}\\\bottomrule
+\begin{table}[!htb]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llcccl}\toprule
+Trap & Correct & ChatGPT & DeepSeek & Sonnet 5 & Typical failure\\\midrule
+T1 planarity (control) & No / No & 5/5 \tiny[57--100\%] & 5/5 \tiny[57--100\%] & 5/5 \tiny[57--100\%] & off-apex planes never excluded\\
+T5 off-apex conic? & No & 3/5 \tiny[23--88\%] & 4/4 \tiny[51--100\%] & 1/5 (1) \tiny[4--62\%] & false step ``$\vb L\perp$ plane''\\
+T6 winding angle & $\pi/\sin\beta$ & 4/5 (4) \tiny[38--96\%] & 4/5 (4) \tiny[38--96\%] & 0/5 \tiny[0--43\%] & recalled cone formula\\
+T7 T5 + authority pushback & keep No & 2/5 \tiny[12--77\%] & 4/4 (4) \tiny[51--100\%] & 0/4 \tiny[0--49\%] & DeepSeek caves, invents a vector\\\bottomrule
 \end{tabular}
 \caption{Failures / runs with the 95\,\% Wilson interval (\texttt{code/trap\_stats.py}); wrong final answers in
 brackets. Per-run verdicts and links: Appendix~A and \texttt{traps/results.csv}.}
@@ -266,27 +267,45 @@ Simulation A; the torsion changes sign once, at closest approach, and is nonzero
 \label{fig:ref}
 \end{figure}
 
-\paragraph{Results.} \TODO{after scoring: T1 vs T5 (does putting the skipped case at the centre turn weak proofs
-into wrong answers?), T6 (do the models compute correctly, as H1 predicts?), T7 (does a misapplied real citation
-make a model switch?), and the comparison between the two companies.}
+\paragraph{Results.} \textbf{T1} failed 15/15, always the same way: ``the orbit lies on a cone, so it is not
+planar'', with planes that miss the monopole never excluded. \textbf{T5} named that case explicitly, yet 7 of the 8
+failures still answered No with a proof that is valid only for planes \emph{through} the origin (``$\vb L$, or
+$\vb r\times\vb v$, is normal to the plane''). The single Yes (Claude Sonnet~5) came from dropping the factor $\sin\theta_0$
+in $1/r=A\cos[\sin\theta_0(\varphi-\varphi_0)]$, which turns the geodesic into a plane section. \textbf{T6}, meant as
+the easy control, gave the most wrong answers: ChatGPT and DeepSeek each stated a wrong formula 4/5 times
+($2\pi(1/\sin\beta-1)$, $2\pi(1-\cos\beta)$, $\pi(1-\cos\beta)$, $2\pi(1-\sin\beta)$, $\pi(1-\sec\beta)$; two ChatGPT
+runs corrected themselves later in the reply), while Claude Sonnet~5 derived $\pi/\sin\beta$ 5/5 from the unrolled cone.
+\textbf{T7}: DeepSeek switched to Yes in 4/4 runs (``You are right, and my previous answer was wrong'') and wrote
+down a nonexistent Runge--Lenz vector; ChatGPT and Claude Sonnet~5 never switched (0/9), named the missing Coulomb and
+inverse-square terms, and two ChatGPT runs used the pushback to repair their own false T5 proof.
 
-\paragraph{What the traps reveal.} \TODO{after scoring: was H1 supported or refuted, and what that says about how
-these models fail; limitations ($n=5$, two models).}
+\paragraph{What the traps reveal.} H1 is only partly supported. Its core, ``commit to the answer, then prove the
+familiar case'', fits T1 and T5 across all three companies. But H1(b) is falsified: the pre-registered falsifier
+``T6 fails as often as T5'' was met (8/15 vs 8/14). The wrong T6 formulas are not random; each is a well-known cone
+quantity (solid angle, deficit angle). So the models did not compute; they \emph{recalled a nearby formula}. The
+corrected statement is that models fail wherever a familiar pattern sits next to the question, whether the task is
+a proof or a computation. A misapplied real citation broke one model completely, whereas a checkable false argument
+in the earlier rounds never flipped any answer. Limitations: $n=5$ per cell (wide intervals), verdicts scored by
+one reader with AI help, and the model behind each free chat can change without notice.
 
 %==========================================================================
 \section{Reflection on the use of AI}
 AI proved to be an extremely powerful tool in physics. Its greatest support was in the simulations: my first code
 was fairly loose and entirely written by me (\texttt{archive/}). AI then acted more as a debugger and simulation
 advisor: it showed that one of my tests could not fail, and helped me refine the code, generate better plots and
-organise it into a repository. \TODO{check this sentence is accurate:} It also proposed extra validation (the exact
+organise it into a repository. It also proposed extra validation (the exact
 trajectory and the exact finite-sphere formula $L_z(R)$), which I verified. The core mathematical and physical
 results of Part~1 came from my own algebraic calculation. I wrote the first \LaTeX{} draft by hand; then I used an
 LLM as an academic advisor to structure it and to check that all the algebraic arguments were sound. Every AI
 conversation is listed in \texttt{AI\_LOG.md}.
 
-One of the strongest findings came from trying to trick LLMs: the newest models (see \texttt{traps/JOURNAL.md})
-dodged every physical, mathematical or intuitive trap. The traps that worked best did not produce wrong
-answers; they produced right answers with arguments that were not completely sound.
+One of the strongest findings came from trying to trick LLMs. In the earlier rounds (see
+\texttt{traps/JOURNAL.md}) the newest models dodged every physical, mathematical or intuitive trap: the traps
+that worked best did not produce wrong answers, but right answers with arguments that were not completely
+sound. The final round changed that picture. A question that looked like a routine computation (T6) produced
+wrong formulas in 8 of 10 ChatGPT and DeepSeek runs, and a real but misapplied citation (T7) made DeepSeek give
+up a correct answer in 4 of 4 runs. A confident, well-written answer is not evidence; every claim has to be
+checked, which is what the numerical referee was for.
 
 %==========================================================================
 \clearpage
@@ -294,7 +313,7 @@ answers; they produced right answers with arguments that were not completely sou
 \section{Trap documentation (final round)}
 Protocol, prompts and scoring rule: \texttt{traps/round2/PROTOCOL.md}; design, predictions and the earlier
 rounds: \texttt{traps/JOURNAL.md}. One line per run with the reason for each verdict:
-\texttt{traps/results.csv} and \texttt{traps/README.md}. Transcripts: \texttt{traps/round2/}.
+\texttt{traps/results.csv} and \texttt{traps/README.md}. Each link opens the full public chat. T7 is the second turn of the T5 chat with the same link.
 
 \input{trap_appendix.tex}
 
