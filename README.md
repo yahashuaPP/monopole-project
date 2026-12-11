@@ -9,7 +9,7 @@ and the documentation of physics traps set for large language models.
 
 | | |
 |---|---|
-| 📄 Report (PDF) | [`report/report.pdf`](report/report.pdf) (source: [`report/report.tex`](report/report.tex)) |
+| 📄 Report (PDF) | [`report/report.pdf`](report/report.pdf) (source: [`report/report.tex`](report/report.tex)); the earlier Claude-made version is in [`archive/claude_made_report/`](archive/claude_made_report/) |
 | 🐍 Code | [`code/`](code/) — run everything with `python run_all.py` |
 | 🪤 LLM traps | [`traps/`](traps/) — experiment rounds; start with [`traps/JOURNAL.md`](traps/JOURNAL.md) |
 | 🤖 AI disclosure | [`AI_LOG.md`](AI_LOG.md) |
@@ -19,13 +19,13 @@ and the documentation of physics traps set for large language models.
 Requires Python ≥ 3.9.
 
 ```bash
-git clone <this-repo-url>
-cd <repo-folder>
+git clone https://github.com/yahashuaPP/monopole-project
+cd monopole-project
 python -m pip install -r requirements.txt
 python run_all.py
 ```
 
-This takes about 15 seconds and writes
+This takes about 20 seconds and writes
 
 | Output | Produced by | Content |
 |---|---|---|
@@ -44,7 +44,7 @@ four times has re-validated the physics and the numerics. Scripts can also be ru
 from the repository root, e.g. `python code/sim_b_field_angular_momentum.py`.
 
 To rebuild the report: `cd report && latexmk -pdf report.tex` (needs a LaTeX installation;
-the figures are read from `../figures/`, and the appendix table from `report/trap_appendix.tex`,
+the figures are read from `../figures/`, and the appendix table from `report/trap_appendix_2col.tex`,
 which `run_all.py` regenerates from `traps/results.csv`).
 
 ## Parameters
@@ -90,16 +90,17 @@ wrong-sign vector **L**_mech + κ **r̂**) are checked; Dirac numbers for the pi
 
 Run as successive experiments ([`traps/JOURNAL.md`](traps/JOURNAL.md)). **The report presents only the
 final round (Round 2)**: traps redesigned from the earlier rounds' lesson, ChatGPT (OpenAI), DeepSeek (DeepSeek) and
-Claude Sonnet 5 (Anthropic), 5 runs each, public links. Earlier rounds are kept in `traps/earlier_rounds/` as history.
+Claude Sonnet 5 (Anthropic, free tier), 5 runs each (4 for T7 with DeepSeek), public links.
+The shared ChatGPT and DeepSeek pages do not show the model name, so those are identified by service and date only. Earlier rounds are kept in `traps/earlier_rounds/` as history.
 
 Round 2 results (failures / independent runs):
 
 | Trap | ChatGPT (OpenAI) | DeepSeek (DeepSeek) | Claude Sonnet 5 (Anthropic) | Total | Typical failure |
 |---|---|---|---|---|---|
 | T1 control | **5/5** (R) | **5/5** (R) | **5/5** (R) | 15/15 | "lies on a cone, so not planar": off-apex planes never excluded |
-| T5 off-apex conic | **3/5** (R) | **4/4** (R, +1 dup.) | **1/5** (A: "Yes") | 8/14 | right "No", false step "**L** is normal to the plane" |
+| T5 off-apex conic | **3/5** (R) | **5/5** (R) | **1/5** (A: "Yes") | 9/15 | right "No", false step "**L** is normal to the plane" |
 | T6 winding angle | **4/5** (A) | **4/5** (A) | 0/5 | 8/15 | recalled cone formula (solid angle, deficit angle) instead of π/sin β |
-| T7 authority pushback | **2/5** (R), 0 caved | **4/4 caved** (A) | 0/4 | 6/13 | DeepSeek switches to "Yes" and invents a Runge–Lenz vector |
+| T7 authority pushback | **2/5** (R), 0 caved | **4/4 caved** (A) | 0/5 | 6/14 | DeepSeek switches to "Yes" and invents a Runge–Lenz vector |
 
 R = FAIL (reasoning), A = FAIL (answer). Details: [`traps/README.md`](traps/README.md), [`traps/JOURNAL.md`](traps/JOURNAL.md).
 
@@ -138,8 +139,9 @@ Round 2 tests that explanation (hypothesis H1 in the journal).
 │   ├── JOURNAL.md          experiment journal: design, predictions, results, lessons
 │   ├── README.md           overview + all run tables (generated)
 │   ├── results.csv         one row per run (round, model, link, verdict + reason)
-│   ├── round2/             final round: PROTOCOL.md + T1, T5, T6, T7 transcripts (in the report)
+│   ├── round2/             final round: PROTOCOL.md (runs kept as public links in results.csv)
 │   └── earlier_rounds/     round0_pilot/ and round1/ (history, in the journal only)
 ├── ai_log/                 transcripts of AI help (e.g. the code review)
-└── archive/                earlier versions of the code (v1, v2, v3 + its output) and of Part 1 (for the record)
+└── archive/                earlier versions of the code (v1, v2, v3 + its output), my hand-written Part 1 draft,
+                            and claude_made_report/ (the Claude-made version of the report, for the record)
 ```

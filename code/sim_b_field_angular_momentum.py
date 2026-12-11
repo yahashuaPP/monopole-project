@@ -14,13 +14,14 @@ average over phi is zero.  Only the z-component survives the phi-integral:
 The script CHECKS this claim instead of assuming it (full 3D vector summed
 around rings, plus a mutation test that proves the check can fail).
 
-Singularities.  The 2D integrand g(rho, z) is bounded everywhere: the factor rho
-from the volume element cancels the 1/r at the monopole, and near the charge
-|E - r_hat(r_hat.E)| = d sin(theta)/|r - d z_hat|^3 <= 1/(r s^2) * ... is
-multiplied by rho, which keeps g finite (it is only discontinuous at the two
-point charges).  We (i) split the z-integration at z = 0 and z = d so the
-adaptive quadrature never straddles a charge, and (ii) in the grid method use
-midpoints, which never land on a charge.
+Singularities.  The 2D integrand g(rho, z) is bounded everywhere.  At the monopole
+g ~ rho/r, which is bounded.  Near the charge (distance s, angle alpha measured from the
+z axis at the charge) the TRANSVERSE field E - r_hat(r_hat.E) is ~ sin(alpha)/s^2, so
+rho*|E_perp| ~ 1/s alone would diverge; but only its z-component enters, and that carries
+another factor sin(theta) ~ rho/d, so g ~ sin^2(alpha) * rho/s^2 stays finite (it is only
+discontinuous at the charge: its limit depends on alpha).  We (i) split the z-integration
+at z = 0 and z = d so the adaptive quadrature never straddles a charge, and (ii) in the
+grid method use midpoints, which never land on a charge.
 
 Infinite domain.  We integrate over a sphere of radius R about the monopole.
 Part 1's integration by parts gives the EXACT truncated value
@@ -29,14 +30,15 @@ Part 1's integration by parts gives the EXACT truncated value
 (only the l = 1 Legendre term of the flux through the sphere survives).  This is
 used (a) as a strong validation of the quadrature at every R and (b) to remove
 the tail.  As a check that does not use the formula we also use Richardson
-extrapolation  2 Lz(2R) - Lz(R).
+extrapolation  2 Lz(2R) - Lz(R).  Note: because the tail is exactly 2d/(3R), both
+remove it exactly, so the 1e-16 d-independence is guaranteed once the quadrature matches
+the formula; the real numerical evidence is that agreement at every (d, R).
 
 Run from the repository root:  python code/sim_b_field_angular_momentum.py
 """
 import json
 import os
 import sys
-import time
 
 import numpy as np
 from scipy.integrate import dblquad
@@ -156,7 +158,6 @@ def _ticks(ax, values):
 def main():
     os.makedirs(FIG_DIR, exist_ok=True)
     os.makedirs(RES_DIR, exist_ok=True)
-    t0 = time.time()
     res = {}
 
     # 1. Only Lz survives (and the check is able to fail)
@@ -220,7 +221,6 @@ def main():
     order = np.polyfit(np.log(hs), np.log(gerr), 1)[0]
     res["grid"] = {"Lam": Lam, "ref_dblquad": ref, "h": hs, "err": gerr, "observed_order": order}
 
-    res["runtime_s"] = time.time() - t0
     with open(os.path.join(RES_DIR, "sim_B.json"), "w") as fh:
         json.dump(res, fh, indent=2, default=float)
 

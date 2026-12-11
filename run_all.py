@@ -3,8 +3,8 @@
     python run_all.py
 
 Writes figures/*.png and results/*.json.  Each script also contains hard
-assertions, so a run that finishes with "all checks passed" three times has
-re-validated the physics and the numerics.  Total runtime: about 15 s.
+assertions, so a run that finishes with "all checks passed" four times has
+re-validated the physics and the numerics.  Total runtime: about 20 s.
 """
 import runpy
 import os
