@@ -18,8 +18,9 @@ Singularities.  The 2D integrand g(rho, z) is bounded everywhere.  At the monopo
 g ~ rho/r, which is bounded.  Near the charge (distance s, angle alpha measured from the
 z axis at the charge) the TRANSVERSE field E - r_hat(r_hat.E) is ~ sin(alpha)/s^2, so
 rho*|E_perp| ~ 1/s alone would diverge; but only its z-component enters, and that carries
-another factor sin(theta) ~ rho/d, so g ~ sin^2(alpha) * rho/s^2 stays finite (it is only
-discontinuous at the charge: its limit depends on alpha).  We (i) split the z-integration
+another factor sin(theta) ~ rho/d = s sin(alpha)/d; with rho = s sin(alpha) this gives
+g -> -2 pi sin^3(alpha)/d, which is finite (only discontinuous at the charge: its limit
+depends on alpha).  We (i) split the z-integration
 at z = 0 and z = d so the adaptive quadrature never straddles a charge, and (ii) in the
 grid method use midpoints, which never land on a charge.
 

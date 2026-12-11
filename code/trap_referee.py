@@ -162,7 +162,7 @@ def main():
     axs[0].plot(tt, abs(tt), color="k", ls=":", lw=1.2, label=r"$|t-t^*|$ (exact)")
     axs[0].set_xlabel(r"$t-t^*$  (time from closest approach)")
     axs[0].set_ylabel(r"$\sqrt{r^2-r_{\min}^2}$")
-    axs[0].set_title(r"25 random $(\kappa,\theta_0)$: $r^2=r_{\min}^2+v^2(t-t^*)^2$")
+    axs[0].set_title(r"25 of 60 random $(\kappa,\theta_0)$: $r^2=r_{\min}^2+v^2(t-t^*)^2$")
     axs[0].legend(loc="upper center")
 
     # planarity panel

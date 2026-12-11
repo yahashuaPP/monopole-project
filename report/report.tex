@@ -45,12 +45,11 @@
 \maketitle
 \vspace{-1.5em}
 \begin{abstract}
-We study a point charge $q$ in the field of a fixed magnetic monopole $q_m$. The static field carries the
-angular momentum $\Lf=-(\mu_0qq_m/4\pi)\hat{\vb z}$, independent of the separation; imposing $|\Lf|=n\hbar/2$
-recovers Dirac's quantization. A moving charge conserves $\vb J=\vb L_{\rm mech}+\Lf$, follows a geodesic of a cone
-and always escapes. A numerical referee checks every result against exact solutions. Finally, four pre-registered
-``traps'' (59 runs on three free language models) show that models fail wherever a familiar pattern sits next to the
-question, whether the task is a proof or a computation.
+A point charge in the field of a fixed magnetic monopole stores field angular momentum
+$\Lf=-(\mu_0qq_m/4\pi)\hat{\vb z}$, independent of the separation; quantizing it gives Dirac's condition. A moving
+charge conserves $\vb J=\vb L_{\rm mech}+\Lf$, follows a geodesic of a cone and always escapes. A numerical referee
+checks every result against exact solutions, and four pre-registered traps (59 runs, three free language models)
+show that models fail wherever a familiar pattern sits next to the question.
 \end{abstract}
 \vspace{1em}
 ]
@@ -171,8 +170,8 @@ backwards from $t=0$: since $\cos\theta_0>0$ the charge is already receding at $
 \end{figure}
 
 \begin{figure*}[!tb]\centering
-\includegraphics[width=0.5\textwidth]{simA_conservation.png}\\[-1mm]
-\includegraphics[width=0.5\textwidth]{simA_tolerance.png}
+\includegraphics[width=0.6\textwidth]{simA_conservation.png}\\[-1mm]
+\includegraphics[width=0.6\textwidth]{simA_tolerance.png}
 \caption{\emph{Top left:} speed, $\vb J$, $|\vb L_{\rm mech}|$ and the distance to the exact solution stay at
 the $10^{-12}$--$10^{-11}$ level. \emph{Top right:} the vector $\vb L_{\rm mech}$ is \emph{not} conserved
 (physics, not error); neither is $\vb L_{\rm mech}+\kappa\rhat$, a sign error made by one LLM in an early trap round.
@@ -209,7 +208,7 @@ the monopole and axis $-\mathrm{sgn}(k)\hat{\vb J}$, of half-angle
 \end{equation}
 since $|\vb J|^2=|\vb L_{\rm mech}|^2+k^2$.
 
-\emph{Two further exact results} are used as benchmarks.
+Two further exact results serve as benchmarks.
 \begin{enumerate}
 \item \textbf{No bounded orbits.} $\vb r\cdot\vb a=0$ and $|\vb v|=$ const give
 $\frac{\dd^2}{\dd t^2}r^2=2v^2$, so
@@ -229,11 +228,11 @@ not planar on any time interval.
 \section{Numerical Referee}\label{sec:referee}
 
 All code is in the repository; \texttt{python run\_all.py} regenerates every figure and number
-(about 20\,s) and stops with an assertion error if any check below fails. Integrations use SciPy~\cite{scipy}.
+(about 20\,s) and stops with an assertion error if any check below fails. Integrations use SciPy (\texttt{solve\_ivp}, \texttt{dblquad}).
 
 \begin{figure*}[!tb]\centering
-\includegraphics[width=0.5\textwidth]{simB_d_independence.png}\\[-1mm]
-\includegraphics[width=0.5\textwidth]{simB_convergence.png}
+\includegraphics[width=0.6\textwidth]{simB_d_independence.png}\\[-1mm]
+\includegraphics[width=0.6\textwidth]{simB_convergence.png}
 \caption{\emph{Top left:} $L_z$ inside a sphere of radius $R$ (markers: quadrature for
 $d=0.25\ldots8$; line: Eq.~\eqref{eq:LR}). \emph{Top right:} with a fixed cutoff $R=50$ the raw result
 \emph{seems} to depend on $d$ (the cutoff error $2d/3R$ grows with $d$); after removing the tail, or with
@@ -284,8 +283,8 @@ check fail, so it can detect errors.
 
 \emph{Singularities.} The 2D integrand is bounded: it behaves like $\rho/r$ at the monopole, and near the
 charge ($s=|\vb r-d\hat{\vb z}|$, angle $\alpha$ from the axis at the charge) $|\vb E_\perp|\propto\sin\alpha/s^2$,
-but only its $z$-component enters, which carries a further $\sin\theta\simeq\rho/d$; with the factor $\rho$
-the integrand $\sim\sin^2\!\alpha$ stays finite (only discontinuous). Adaptive quadrature (\texttt{dblquad}, tolerance $10^{-11}$) is split at
+but only its $z$-component enters, which carries a further $\sin\theta\simeq\rho/d=s\sin\alpha/d$; with the factor
+$\rho=s\sin\alpha$ the integrand tends to $-2\pi\sin^3\!\alpha/d$, finite but direction-dependent (only discontinuous). Adaptive quadrature (\texttt{dblquad}, tolerance $10^{-11}$) is split at
 $z=0$ and $z=d$ so no panel straddles a charge; the independent midpoint grid never samples a charge.
 
 \emph{Infinite domain.} We integrate over a sphere of radius $R$, for which Eq.~\eqref{eq:LR} gives the exact
@@ -306,11 +305,7 @@ For a shifted origin $\vb a$,
 so $\Lf$ is origin-independent iff $\vb P=0$. On the symmetry axis this is automatic ($\vb E\times\vb B$ is
 azimuthal), so Simulation C puts the charge \emph{off} the grid axes, at $\vb r_q=2(\tfrac35,0,\tfrac45)$, and
 integrates the full 3D vectors with a midpoint rule on cubes of half-size $\Lambda=8,16,32$. Result:
-$|\vb P|=8.3\times10^{-6}$, $2.6\times10^{-7}$, $8.1\times10^{-9}$ (decaying as $\Lambda^{-5}$), and $\Lf$ points
-along $-\hat{\vb r}_q$ on every box (direction error $<10^{-3}$); its magnitude converges as $1/\Lambda$, and
-Richardson extrapolation gives $(-0.5995,0,-0.7993)$ vs.\ the exact $(-0.6,0,-0.8)$. (The grid identity
-$\vb L(\vb a)-\vb L(0)=-\vb a\times\vb P$ holds to $10^{-16}$ by construction; it checks arithmetic, the physics
-is $\vb P\to0$.)
+$|\vb P|=8.3\times10^{-6}$, $2.6\times10^{-7}$, $8.1\times10^{-9}$ (decaying as $\Lambda^{-5}$), and Richardson extrapolation of $\Lf$ gives $(-0.5995,0,-0.7993)$ vs.\ the exact $(-0.6,0,-0.8)$.
 
 \begin{table*}[!tb]\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \resizebox{0.9\textwidth}{!}{\begin{tabular}{llcccl}\toprule
@@ -325,13 +320,13 @@ brackets. Per-run verdicts and links: Appendix~\ref{app:traps} and \texttt{traps
 \label{tab:traps}
 \end{table*}
 
-\begin{figure*}[!tb]\centering
-\includegraphics[width=0.5\textwidth]{trap_referee.png}
-\caption{Referee for the traps. \emph{Left:} for 25 random $(\kappa,\theta_0)$ all orbits obey
+\begin{figure}[!tb]\centering
+\includegraphics[width=\columnwidth]{trap_referee.png}
+\caption{Referee for the traps. \emph{Left:} 25 of the 60 random $(\kappa,\theta_0)$ tested; all 60 orbits obey
 $r^2-r_{\min}^2=(t-t^*)^2$: none is bounded. \emph{Right:} curvature and torsion of the orbit of
 Simulation A; the torsion changes sign once, at closest approach, and is nonzero everywhere else.}
 \label{fig:ref}
-\end{figure*}
+\end{figure}
 
 \subsection*{Bonus 2: Goldhaber's argument}
 
@@ -356,8 +351,9 @@ fixed before any run (\texttt{traps/round2/PROTOCOL.md}).
 
 \subsection*{Final round}
 
-On 11 Dec 2026 we tested three free chat models: ChatGPT (OpenAI) and DeepSeek (default models; their share pages
-do not show the model name) and Claude Sonnet~5 (Anthropic). Four traps, 5 runs each in new chats with public links
+On 11 Dec 2026 we tested three free chat models: Claude Sonnet~5 (Anthropic, version shown in the app), and the
+free-tier default models of ChatGPT (OpenAI) and DeepSeek, whose version is not shown on the share pages and was not
+recorded at run time. Four traps, 5 runs each in new chats with public links
 (Appendix~\ref{app:traps}); 59 independent runs. Deviations: a third model was added; T7 is the second turn of the
 T5 chat (a model defends \emph{its own} answer); DeepSeek has 4 T7 runs, one short of five.
 \begin{itemize}
@@ -387,7 +383,8 @@ $\Delta\varphi=318.0^\circ=\pi/\sin\beta$ about the axis, matching the exact fin
 
 \begin{enumerate}
 \item \textbf{T1} failed 15/15, always the same way: ``the orbit lies on a cone, so it is not planar'', with planes
-that miss the monopole never excluded.
+that miss the monopole never excluded. All 15 gave the correct answer: T1 measures whether a model can \emph{prove} its claim, not whether it knows
+the answer.
 \item \textbf{T5} named that case explicitly, yet 8 of the 9 failures still answered No with a proof that is valid
 only for planes \emph{through} the origin (most often ``$\vb L$, or $\vb r\times\vb v$, is normal to the plane''). The
 single Yes (Claude Sonnet~5) came from dropping the factor $\sin\beta$ in $1/r=A\cos[\sin\beta\,(\varphi-\varphi_0)]$
@@ -435,7 +432,7 @@ answer 4 of 4 times. A confident answer is not evidence.
 The static field of a charge and a monopole stores $\Lf=-(\mu_0qq_m/4\pi)\hat{\vb z}$, independent of the
 separation; quantizing it gives Dirac's condition. A moving charge conserves only $\vb J=\vb L_{\rm mech}+\Lf$,
 follows a geodesic of a cone and always escapes, all confirmed numerically against exact solutions. Language models
-failed where a familiar pattern sat next to the question, and only the independent referee made that visible.
+failed where a familiar pattern sat next to the question.
 
 {\scriptsize
 \begin{thebibliography}{9}
@@ -466,14 +463,8 @@ H. V. McIntosh, A. Cisneros,
 \textit{J.\ Math.\ Phys.} \textbf{11}, 896 (1970).
 
 \bibitem{jackson}
-J. D. Jackson,
-\textit{Classical Electrodynamics},
-3rd ed., Wiley, 1999.
+J. D. Jackson, \textit{Classical Electrodynamics}, 3rd ed. (1999).
 
-\bibitem{scipy}
-P. Virtanen \textit{et al.},
-``SciPy 1.0: fundamental algorithms for scientific computing in Python,''
-\textit{Nature Methods} \textbf{17}, 261 (2020).
 
 \end{thebibliography}}
 
